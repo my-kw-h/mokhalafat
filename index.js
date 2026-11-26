@@ -20,22 +20,10 @@ const corsOptions = {
   credentials: true,
 };
 
-
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 app.use('/admin', express.static('admin'));
-app.use('/main', express.static(path.join(__dirname, 'client/main')));
-app.use('/payment', express.static(path.join(__dirname, 'client/payment')));
-app.use('/preview', express.static(path.join(__dirname, 'client'), {
-    index: 'index.html'
-}));
-app.get('/client', (req, res) => {
-    res.sendFile(path.join(__dirname, 'client/index.html'));
-});
-app.get('/payment/*path', (req, res) => {
-    res.sendFile(path.join(__dirname, 'client/payment/index.html'));
-});
 
 // Socket.IO Configuration - Dynamic origin for proper cross-site disconnect detection
 const io = new Server(server, {
